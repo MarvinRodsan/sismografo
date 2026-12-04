@@ -1,0 +1,28 @@
+== A1 login
+admin/contra123      -> 302 http://localhost:5000/
+operador1/operador123-> 302 http://localhost:5000/
+admin/clave_mala     -> 200 (vuelve al formulario)
+== A2 API sin sesion
+GET /api/estado sin login -> {"error":"no autenticado"}
+ [401]
+GET / sin login -> 302 http://localhost:5000/login
+== A3 roles
+operador set_umbrales -> {"error":"solo un administrador puede cambiar la configuraci\u00f3n","ok":false}
+ [403]
+operador modo_noche   -> {"error":"solo un administrador puede cambiar la configuraci\u00f3n","ok":false}
+ [403]
+operador armar        -> {"error":"solo un administrador puede cambiar la configuraci\u00f3n","ok":false}
+ [403]
+operador calibrar     -> {"error":"solo un administrador puede cambiar la configuraci\u00f3n","ok":false}
+ [403]
+operador confirmar    -> {"enviado":{"cmd":"confirmar"},"ok":true}
+ [200]
+comando inventado     -> {"error":"comando desconocido","ok":false}
+ [400]
+== A4 validaciones de la BD via dashboard (admin)
+leve 0.10 > moderado 0.05 -> {"error":"La base de datos rechaz\u00f3 el valor: revisa que leve < moderado < fuerte y que la duraci\u00f3n est\u00e9 entre 0.4 y 10 s.","ok":false}
+ [400]
+duracion 15 s            -> {"error":"La base de datos rechaz\u00f3 el valor: revisa que leve < moderado < fuerte y que la duraci\u00f3n est\u00e9 entre 0.4 y 10 s.","ok":false}
+ [400]
+duracion 0.2 s           -> {"error":"La base de datos rechaz\u00f3 el valor: revisa que leve < moderado < fuerte y que la duraci\u00f3n est\u00e9 entre 0.4 y 10 s.","ok":false}
+ [400]

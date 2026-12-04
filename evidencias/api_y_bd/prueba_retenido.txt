@@ -1,0 +1,4 @@
+t=0.57 s tópico=estado retain=True qos=1 {'online': True, 'uptime_s': 1212, 'estado_alarma': 'fuerte', 't_s': 1212.71}
+t=1.32 s tópico=lecturas retain=False qos=0 {'online': None, 'uptime_s': None, 'estado_alarma': 'fuerte', 't_s': 1216.63}
+t=2.35 s tópico=lecturas retain=False qos=0 {'online': None, 'uptime_s': None, 'estado_alarma': 'fuerte', 't_s': 1217.63}
+t=3.28 s tópico=lecturas retain=False qos=0 {'online': None, 'uptime_s': None, 'estado_alarma': 'fuerte', 't_s': 1218.63}

@@ -1,0 +1,539 @@
+
+===== logger iniciado 2026-11-30 23:16:09.789801 =====
+23:16:34 >>> enviado por serie: b'\r'
+
+===== logger iniciado 2026-11-30 23:17:34.714113 =====
+23:19:06 ===== logger iniciado =====
+23:19:06 ----- puerto COM8 abierto -----
+23:20:41 ----- puerto perdido (ClearCommError failed (PermissionError(13, 'Acceso denegado.', None, 5))); espero a que vuelva -----
+23:20:56 ----- puerto COM8 abierto -----
+23:20:57 ets Jul 29 2019 12:21:46
+23:20:57 
+23:20:57 rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+23:20:57 configsip: 0, SPIWP:0xee
+23:20:57 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+23:20:57 mode:DIO, clock div:2
+23:20:57 load:0x3fff0030,len:4112
+23:20:57 load:0x40078000,len:15072
+23:20:57 load:0x40080400,len:4
+23:20:57 load:0x40080404,len:3332
+23:20:57 entry 0x400805ac
+23:20:58 [aviso] Detector de brownout desactivado (parche de alimentacion)
+23:20:58 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+23:20:59 [   0.71] OLED con error ([Errno 116] ETIMEDOUT); sigo sin pantalla
+23:20:59 Traceback (most recent call last):
+23:20:59   File "main.py", line 124, in <module>
+23:20:59   File "sensor.py", line 24, in __init__
+23:20:59   File "sensor.py", line 44, in _leer_reg
+23:20:59 OSError: [Errno 19] ENODEV
+23:20:59 MicroPython v1.26.1 on 2025-09-11; Generic ESP32 module with ESP32
+23:20:59 Type "help()" for more information.
+23:21:01 ----- main.py detenido (REPL); envio Ctrl-D (soft reset) -----
+23:21:01 
+23:21:01 MPY: soft reboot
+23:21:01 [aviso] Detector de brownout desactivado (parche de alimentacion)
+23:21:02 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+23:21:02 [   0.65] Fuente: SENSOR MPU-6050 (WHO_AM_I = 0x70)
+23:21:02 [   0.65] Aviso: WHO_AM_I distinto de 0x68 (común en clones); se continúa
+23:21:02 [   0.67] === Sismógrafo con alerta — esp32-01 ===
+23:21:02 [   0.78] Calibrando reposo (100 muestras)... no mover el sensor
+23:21:04 [   1.93] Offset: ax=-0.8117 ay=0.0575 az=0.5546 g
+23:23:19 >>> enviado por serie: b'h'
+23:28:53 ===== sesion iniciada; puerto abierto =====
+23:29:05 arranque/interrupcion:
+
+23:29:05 NO SE PUDO DETENER main.py; no subo nada
+23:30:12 ===== sesion iniciada =====
+23:30:12 ----- puerto COM8 abierto -----
+23:30:24 arranque/interrupcion:
+
+23:30:24 NO SE PUDO DETENER main.py; espero a que se desconecte y reconecte el USB
+23:32:18 ----- USB desconectado -----
+23:32:41 ----- puerto COM8 abierto -----
+23:32:42 arranque/interrupcion:
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4112
+load:0x40078000,len:15072
+load:0x40080400,len:4
+load:0x40080404,len:3332
+entry 0x400805ac
+[aviso] Detector de brownout desactivado (parche de alimentacion)
+Traceback (most recent call last):
+  File "main.py", line 18, in <module>
+KeyboardInterrupt: 
+MicroPython v1.26.1 on 2025-09-11; Generic ESP32 module with ESP32
+Type "help()" for more information.
+>>> 
+>>> 
+>>> 
+>>> 
+23:32:49 SHA-256 local f1437d46f62d376ece25c4399cca8929167ace3fc1d35ff854493620549eaed8 / placa f1437d46f62d376ece25c4399cca8929167ace3fc1d35ff854493620549eaed8
+23:32:49 SUBIDO main.py (20454 bytes) y verificado
+23:32:50 ----- soft reset (Ctrl-D) -----
+23:32:50 
+23:32:50 MPY: soft reboot
+23:32:50 [aviso] Detector de brownout desactivado (parche de alimentacion)
+23:32:51 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+23:32:51 [aviso] I2C trabado, reinicio suave (OLED: [Errno 19] ENODEV)
+23:32:51 MPY: soft reboot
+23:32:52 [aviso] Detector de brownout desactivado (parche de alimentacion)
+23:32:52 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+23:32:53 [   0.66] Fuente: SENSOR MPU-6050 (WHO_AM_I = 0x70)
+23:32:53 [   0.66] Aviso: WHO_AM_I distinto de 0x68 (común en clones); se continúa
+23:32:53 [   0.68] === Sismógrafo con alerta — esp32-01 ===
+23:32:53 [   0.79] Calibrando reposo (100 muestras)... no mover el sensor
+23:32:54 [   1.93] Offset: ax=-0.7967 ay=0.0073 az=0.5804 g
+23:34:41 ----- pulso EN (reinicio por hardware) -----
+23:35:52 ===== sesion iniciada =====
+23:35:52 ----- puerto COM8 abierto -----
+23:36:04 arranque/interrupcion:
+
+23:36:04 NO SE PUDO DETENER main.py; espero a que se desconecte y reconecte el USB
+23:36:59 ----- USB desconectado -----
+23:37:31 ----- puerto COM8 abierto -----
+23:37:32 arranque/interrupcion:
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4112
+load:0x40078000,len:15072
+load:0x40080400,len:4
+load:0x40080404,len:3332
+entry 0x400805ac
+Traceback (most recent call last):
+  File "main.py", line 9, in <module>
+  File "machine.py", line 16, in <module>
+KeyboardInterrupt: 
+MicroPython v1.26.1 on 2025-09-11; Generic ESP32 module with ESP32
+Type "help()" for more information.
+>>> 
+>>> 
+>>> 
+>>> 
+23:37:40 SHA-256 local 334bcd759afc432973d2f246a4289d96b219418e8ce1a630a1056eca008dfab5 / placa 334bcd759afc432973d2f246a4289d96b219418e8ce1a630a1056eca008dfab5
+23:37:40 SUBIDO main.py (20558 bytes) y verificado
+23:37:40 ----- soft reset (Ctrl-D) -----
+23:37:40 
+23:37:40 MPY: soft reboot
+23:37:41 [aviso] Detector de brownout desactivado (parche de alimentacion)
+23:37:41 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+23:37:42 [aviso] I2C trabado, reinicio suave (OLED: [Errno 116] ETIMEDOUT)
+23:37:42 MPY: soft reboot
+23:37:42 [aviso] Detector de brownout desactivado (parche de alimentacion)
+23:37:43 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+23:37:44 [   0.67] Fuente: SENSOR MPU-6050 (WHO_AM_I = 0x70)
+23:37:44 [   0.67] Aviso: WHO_AM_I distinto de 0x68 (común en clones); se continúa
+23:37:44 [   0.68] === Sismógrafo con alerta — esp32-01 ===
+23:37:44 [   0.79] Calibrando reposo (100 muestras)... no mover el sensor
+23:37:45 [   1.94] Offset: ax=-0.7977 ay=0.0094 az=0.5785 g
+23:40:59 ----- puerto perdido (ClearCommError failed (PermissionError(13, 'Acceso denegado.', None, 5))) -----
+23:41:01 ----- puerto COM8 abierto -----
+23:41:01 ets Jul 29 2019 12:21:46
+23:41:01 
+23:41:01 rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+23:41:01 configsip: 0, SPIWP:0xee
+23:41:01 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+23:41:01 mode:DIO, clock div:2
+23:41:01 load:0x3fff0030,len:4112
+23:41:01 load:0x40078000,len:15072
+23:41:01 load:0x40080400,len:4
+23:41:01 load:0x40080404,len:3332
+23:41:01 entry 0x400805ac
+23:41:02 [aviso] Detector de brownout desactivado (parche de alimentacion)
+23:41:03 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+23:41:04 [aviso] I2C trabado, reinicio suave (OLED: [Errno 116] ETIMEDOUT)
+23:41:04 MPY: soft reboot
+23:41:04 [aviso] Detector de brownout desactivado (parche de alimentacion)
+23:41:05 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+23:41:05 [   0.67] Fuente: SENSOR MPU-6050 (WHO_AM_I = 0x70)
+23:41:05 [   0.67] Aviso: WHO_AM_I distinto de 0x68 (común en clones); se continúa
+23:41:05 [   0.68] === Sismógrafo con alerta — esp32-01 ===
+23:41:05 [   0.79] Calibrando reposo (100 muestras)... no mover el sensor
+23:41:07 [   1.94] Offset: ax=-0.8011 ay=0.0038 az=0.5735 g
+23:41:39 ===== sesion iniciada =====
+23:41:39 ----- puerto COM8 abierto -----
+23:41:51 arranque/interrupcion:
+
+23:41:51 NO SE PUDO DETENER main.py; espero a que se desconecte y reconecte el USB
+23:44:02 ----- USB desconectado -----
+23:44:12 ----- puerto COM8 abierto -----
+23:44:14 arranque/interrupcion:
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4112
+load:0x40078000,len:15072
+load:0x40080400,len:4
+load:0x40080404,len:3332
+entry 0x400805ac
+[aviso] Detector de brownout desactivado (parche de alimentacion)
+Traceback (most recent call last):
+  File "main.py", line 24, in <module>
+  File "red.py", line 10, in <module>
+KeyboardInterrupt: 
+MicroPython v1.26.1 on 2025-09-11; Generic ESP32 module with ESP32
+Type "help()" for more information.
+>>> 
+>>> 
+>>> 
+>>> 
+23:44:16 SHA-256 local dc25c7b305d3403bbb2701cb5a0f2f280b0c5115cb47761fda28ad93bce8b4cf / placa dc25c7b305d3403bbb2701cb5a0f2f280b0c5115cb47761fda28ad93bce8b4cf
+23:44:16 SUBIDO config.py (2412 bytes) y verificado
+23:44:16 ----- soft reset (Ctrl-D) -----
+23:44:16 
+23:44:16 MPY: soft reboot
+23:44:17 [aviso] Detector de brownout desactivado (parche de alimentacion)
+23:44:17 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+23:44:18 [aviso] I2C trabado, reinicio suave (OLED: [Errno 19] ENODEV)
+23:44:18 MPY: soft reboot
+23:44:18 [aviso] Detector de brownout desactivado (parche de alimentacion)
+23:44:19 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+23:44:19 [   0.67] Fuente: SENSOR MPU-6050 (WHO_AM_I = 0x70)
+23:44:19 [   0.67] Aviso: WHO_AM_I distinto de 0x68 (común en clones); se continúa
+23:44:19 [   0.69] === Sismógrafo con alerta — esp32-01 ===
+23:44:19 [   0.80] Calibrando reposo (100 muestras)... no mover el sensor
+23:44:21 [   1.95] Offset: ax=-0.7978 ay=-0.0788 az=0.5724 g
+00:19:08 ----- puerto perdido (ClearCommError failed (PermissionError(13, 'Acceso denegado.', None, 5))) -----
+00:19:14 ----- puerto COM8 abierto -----
+00:19:14 ets Jul 29 2019 12:21:46
+00:19:14 
+00:19:14 rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+00:19:14 configsip: 0, SPIWP:0xee
+00:19:14 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+00:19:14 mode:DIO, clock div:2
+00:19:14 load:0x3fff0030,len:4112
+00:19:14 load:0x40078000,len:15072
+00:19:14 load:0x40080400,len:4
+00:19:14 load:0x40080404,len:3332
+00:19:14 entry 0x400805ac
+00:19:15 [aviso] Detector de brownout desactivado (parche de alimentacion)
+00:19:16 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+00:19:16 [aviso] I2C trabado, reinicio suave (OLED: [Errno 19] ENODEV)
+00:19:17 MPY: soft reboot
+00:19:17 [aviso] Detector de brownout desactivado (parche de alimentacion)
+00:19:18 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+00:19:19 [   0.72] Fuente: SENSOR MPU-6050 (WHO_AM_I = 0x70)
+00:19:19 [   0.72] Aviso: WHO_AM_I distinto de 0x68 (común en clones); se continúa
+00:19:19 [   0.74] === Sismógrafo con alerta — esp32-01 ===
+00:19:19 [   0.75] Ajustes cargados: umbrales 0.030/0.080/0.150 g, duración 2.0 s, noche=False, armado=True
+00:19:19 [   0.85] Calibrando reposo (100 muestras)... no mover el sensor
+00:19:20 [   2.00] Offset: ax=-0.7968 ay=0.0061 az=0.5787 g
+00:19:22 [   4.69]Cnectando a Wi-Fi 'Truvada'...
+00:19:24 [   6.50] Wi-Fi OK, IP 192.168.1.184
+00:19:25 [   7.71] NTP no disponible ([Errno 116] ETIMEDOUT); ts = null
+00:19:27 [   8.81] NTP no disponible ([Errno 116] ETIMEDOUT); ts = null
+00:19:36 [  18.26] MQTT conectado a broker.hivemq.com:1883
+00:19:37 Teclas: c confirmar | n modo noche | x armar/desarmar | k calibrar | e historial | w cortar red | j ver JSON | simulador: r g p l m f d
+00:19:37 [  18.77] Listo. Muestreo a 50 Hz, ventanas de 1 s, bloques de 0.2 s
+00:19:38 [  20.51] Descartado: pico 0.031 g, solo 0.8 s sobre el umbral
+00:19:40 [  22.35] Descartado: pico 0.052 g, solo 0.6 s sobre el umbral
+00:19:44 [  25.94] Evento validado: LEVE (pico 0.074 g, 2.0 s sostenidos)
+00:19:44 [  26.45] >>> ALARMA LEVE <<<
+00:19:46 [  27.78] Fin del evento #1: LEVE, pico 0.074 g, duración 2.0 s
+00:19:47 [  28.91] Descartado: pico 0.075 g, solo 0.2 s sobre el umbral
+00:19:55 [  36.90] Aviso: 152 muestras atrasadas (red lenta o bloqueo)
+00:19:56 [  38.33] Descartado: pico 0.035 g, solo 0.4 s sobre el umbral
+00:20:00 [  42.23] Evento validado: LEVE (pico 0.043 g, 2.0 s sostenidos)
+00:20:01 [  42.74] Sin alarma sonora: ya hay una alarma de nivel igual o mayor
+00:20:01 [  43.66] Fin del evento #2: LEVE, pico 0.043 g, duración 2.0 s
+00:20:05 [  46.73] Aviso: 104 muestras atrasadas (red lenta o bloqueo)
+00:20:06 [  47.76] Evento validado: MODERADO (pico 0.103 g, 2.0 s sostenidos)
+00:20:06 [  48.26] >>> ALARMA MODERADO <<<
+00:20:09 [  51.03] El evento sube a FUERTE (pico 0.374 g)
+00:20:09 [  51.54] >>> ALARMA FUERTE <<<
+00:20:11 [  53.08] OLED sin respuesta; reintento en 2 s (el programa sigue)
+00:20:12 [  53.92] ¡Sensor MPU-6050 sin respuesta! Revisa sus cables (el programa sigue)
+00:20:13 [  54.85] OLED recuperada
+00:20:13 [  54.86] Sensor MPU-6050 recuperado
+00:20:17 [  59.48] MQTT desconectado ([Errno 116] ETIMEDOU)
+00:20:17 [  59.49] Alarma FUERTE CONFIRMADA (boton)
+00:20:17 [  59.50] Botón: la alarma ya estaba confirmada
+00:20:24 [  66.59] NTP no disponible (-202); ts = null
+00:20:43 [  84.92] No se pudo conectar al broker ([Errno 113] ECONNABORTED)
+00:20:43 [  84.94] Aviso: 1659 muestras atrasadas (red lenta o bloqueo)
+00:20:50 [  92.00] NTP no disponible (-202); ts = null
+00:20:57 [  99.00] No se pudo conectar al broker (-202)
+00:20:57 [  99.02] Aviso: 698 muestras atrasadas (red lenta o bloqueo)
+00:21:04 [ 106.08] NTP no disponible (-202); ts = null
+00:21:11 [ 113.08] No se pudo conectar al broker (-202)
+00:21:11 [ 113.10] Aviso: 699 muestras atrasadas (red lenta o bloqueo)
+00:21:11 [ 113.17] Fin del evento #3: FUERTE, pico 1.484 g, duración 5.6 s
+00:21:11 [ 113.17] Alarma cerrada; enfriamiento de 30 s
+00:21:18 [ 120.46] NTP no disponible (-202); ts = null
+00:21:25 [ 127.46] No se pudo conectar al broker (-202)
+00:21:25 [ 127.47] Aviso: 698 muestras atrasadas (red lenta o bloqueo)
+00:21:32 [ 134.54] NTP no disponible (-202); ts = null
+00:21:39 [ 141.54] No se pudo conectar al broker (-202)
+00:21:39 [ 141.56] Aviso: 699 muestras atrasadas (red lenta o bloqueo)
+00:21:46 [ 148.62] NTP no disponible (-202); ts = null
+00:21:53 [ 155.62] No se pudo conectar al broker (-202)
+00:21:53 [ 155.63] Aviso: 698 muestras atrasadas (red lenta o bloqueo)
+00:22:00 [ 162.70] NTP no disponible (-202); ts = null
+00:22:07 [ 169.70] No se pudo conectar al broker (-202)
+00:22:08 [ 169.72] Aviso: 699 muestras atrasadas (red lenta o bloqueo)
+00:22:15 [ 176.78] NTP no disponible (-202); ts = null
+00:22:22 [ 183.78] No se pudo conectar al broker (-202)
+00:22:22 [ 183.80] Aviso: 698 muestras atrasadas (red lenta o bloqueo)
+00:22:29 [ 190.86] NTP no disponible (-202); ts = null
+00:22:36 [ 197.86] No se pudo conectar al broker (-202)
+00:22:36 [ 197.88] Aviso: 699 muestras atrasadas (red lenta o bloqueo)
+00:22:43 [ 204.94] NTP no disponible (-202); ts = null
+00:22:50 [ 211.94] No se pudo conectar al broker (-202)
+00:22:50 [ 211.96] Aviso: 698 muestras atrasadas (red lenta o bloqueo)
+00:22:57 [ 219.22] NTP no disponible (-202); ts = null
+00:23:04 [ 226.23] No se pudo conectar al broker (-202)
+00:23:04 [ 226.25] Aviso: 699 muestras atrasadas (red lenta o bloqueo)
+00:23:11 [ 233.31] NTP no disponible (-202); ts = null
+00:23:18 [ 240.31] No se pudo conectar al broker (-202)
+00:23:18 [ 240.33] Aviso: 698 muestras atrasadas (red lenta o bloqueo)
+00:23:25 [ 247.39] NTP no disponible (-202); ts = null
+00:23:29 [ 250.82] MQTT conectado a broker.hivemq.com:1883
+00:23:34 [ 255.97] MQTT desconectado ([Errno 116] ETIMEDOUT)
+00:23:34 [ 255.98] Enviados 2 eventos pendientes
+00:23:34 [ 256.00] Aviso: 778 muestras atrasadas (red lenta o bloqueo)
+00:23:40 [ 262.39] NTP no disponible (-202); ts = null
+00:23:41 [ 263.52] MQTT conectado a broker.hivemq.com:1883
+00:23:42 [ 264.03] Enviados 1 eventos pendientes
+00:23:43 [ 265.16] Descartado: pico 0.032 g, solo 0.4 s sobre el umbral
+00:23:44 [ 266.28] Aviso: 448 muestras atrasadas (red lenta o bloqueo)
+00:23:46 [ 268.44] Evento validado: MODERADO (pico 0.118 g, 2.0 s sostenidos)
+00:23:47 [ 268.95] >>> ALARMA MODERADO <<<
+00:23:48 [ 270.38] Fin del evento #4: MODERADO, pico 0.118 g, duración 2.0 s
+00:23:51 [ 273.25] Descartado: pico 0.050 g, solo 0.2 s sobre el umbral
+00:23:54 [ 275.91] Descartado: pico 0.039 g, solo 0.4 s sobre el umbral
+00:23:56 [ 278.00] Descartado: pico 0.040 g, solo 0.2 s sobre el umbral
+00:23:56 [ 278.67] Aviso: 148 muestras atrasadas (red lenta o bloqueo)
+00:23:57 [ 279.70] Descartado: pico 0.104 g, solo 0.6 s sobre el umbral
+00:23:59 [ 281.34] Descartado: pico 0.050 g, solo 0.8 s sobre el umbral
+00:24:02 [ 284.21] Evento validado: MODERADO (pico 0.105 g, 2.0 s sostenidos)
+00:24:02 [ 284.72] Sin alarma sonora: ya hay una alarma de nivel igual o mayor
+00:24:03 [ 285.54] Fin del evento #5: MODERADO, pico 0.105 g, duración 2.0 s
+00:24:06 [ 288.61] Evento validado: LEVE (pico 0.065 g, 2.2 s sostenidos)
+00:24:07 [ 289.12] Sin alarma sonora: ya hay una alarma de nivel igual o mayor
+00:24:07 [ 289.63] Aviso: 163 muestras atrasadas (red lenta o bloqueo)
+00:24:08 [ 290.66] Fin del evento #6: LEVE, pico 0.065 g, duración 2.4 s
+00:24:10 [ 292.30] Descartado: pico 0.035 g, solo 0.6 s sobre el umbral
+00:24:17 [ 299.57] Aviso: 57 muestras atrasadas (red lenta o bloqueo)
+00:24:23 [ 305.40] Descartado: pico 0.124 g, solo 1.0 s sobre el umbral
+00:24:25 [ 307.25] Descartado: pico 0.055 g, solo 0.6 s sobre el umbral
+00:24:27 [ 309.29] Descartado: pico 0.037 g, solo 0.6 s sobre el umbral
+00:24:28 [ 309.80] Aviso: 77 muestras atrasadas (red lenta o bloqueo)
+00:24:31 [ 313.39] Evento validado: LEVE (pico 0.067 g, 2.0 s sostenidos)
+00:24:32 [ 313.91] Sin alarma sonora: ya hay una alarma de nivel igual o mayor
+00:24:34 [ 315.75] Fin del evento #7: LEVE, pico 0.067 g, duración 3.2 s
+00:24:37 [ 318.82] Descartado: pico 0.078 g, solo 0.6 s sobre el umbral
+00:24:38 [ 319.84] Aviso: 94 muestras atrasadas (red lenta o bloqueo)
+00:24:41 [ 323.33] Descartado: pico 0.052 g, solo 0.4 s sobre el umbral
+00:24:44 [ 325.99] Evento validado: MODERADO (pico 0.110 g, 2.0 s sostenidos)
+00:24:44 [ 326.50] Sin alarma sonora: ya hay una alarma de nivel igual o mayor
+00:24:46 [ 328.14] Fin del evento #8: MODERADO, pico 0.114 g, duración 2.8 s
+00:24:47 [ 328.75] !!! ESCALAMIENTO: alarma MODERADO sin confirmar por 60 s
+00:24:48 [ 330.29] Descartado: pico 0.061 g, solo 0.2 s sobre el umbral
+00:24:51 [ 332.74] Descartado: pico 0.053 g, solo 0.8 s sobre el umbral
+00:24:56 [ 337.77] Descartado: pico 0.249 g, solo 1.2 s sobre el umbral
+00:24:56 [ 338.69] Aviso: 223 muestras atrasadas (red lenta o bloqueo)
+00:25:07 [ 348.82] Aviso: 14 muestras atrasadas (red lenta o bloqueo)
+00:25:17 [ 358.96] Aviso: 20 muestras atrasadas (red lenta o bloqueo)
+00:25:27 [ 368.89] Aviso: 26 muestras atrasadas (red lenta o bloqueo)
+00:25:37 [ 379.14] Aviso: 12 muestras atrasadas (red lenta o bloqueo)
+00:25:47 [ 389.30] Aviso: 24 muestras atrasadas (red lenta o bloqueo)
+00:25:57 [ 399.10] Aviso: 30 muestras atrasadas (red lenta o bloqueo)
+00:26:07 [ 409.15] Aviso: 20 muestras atrasadas (red lenta o bloqueo)
+00:26:17 [ 419.07] Aviso: 22 muestras atrasadas (red lenta o bloqueo)
+00:26:27 [ 429.31] Aviso: 10 muestras atrasadas (red lenta o bloqueo)
+00:26:37 [ 439.57] Aviso: 12 muestras atrasadas (red lenta o bloqueo)
+00:26:47 [ 449.39] Aviso: 24 muestras atrasadas (red lenta o bloqueo)
+00:26:57 [ 459.32] Aviso: 14 muestras atrasadas (red lenta o bloqueo)
+00:27:07 [ 469.56] Aviso: 10 muestras atrasadas (red lenta o bloqueo)
+00:27:18 [ 479.80] Aviso: 13 muestras atrasadas (red lenta o bloqueo)
+00:27:27 [ 489.53] Aviso: 25 muestras atrasadas (red lenta o bloqueo)
+00:27:40 [ 501.92] Aviso: 11 muestras atrasadas (red lenta o bloqueo)
+00:27:48 [ 509.80] Aviso: 130 muestras atrasadas (red lenta o bloqueo)
+00:27:57 [ 519.64] Aviso: 24 muestras atrasadas (red lenta o bloqueo)
+00:28:08 [ 529.87] Aviso: 12 muestras atrasadas (red lenta o bloqueo)
+00:28:16 [ 538.58] Descartado: pico 0.286 g, solo 1.2 s sobre el umbral
+00:28:17 [ 539.70] Aviso: 37 muestras atrasadas (red lenta o bloqueo)
+00:28:21 [ 542.88] Descartado: pico 0.076 g, solo 1.4 s sobre el umbral
+00:28:22 [ 544.43] Descartado: pico 0.044 g, solo 0.6 s sobre el umbral
+00:28:23 ----- puerto perdido (ClearCommError failed (PermissionError(13, 'Acceso denegado.', None, 5))) -----
+00:28:45 ===== sesion iniciada =====
+00:30:37 ----- puerto COM8 abierto -----
+00:30:38 arranque/interrupcion:
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4112
+load:0x40078000,len:15072
+load:0x40080400,len:4
+load:0x40080404,len:3332
+entry 0x400805ac
+Traceback (most recent call last):
+  File "main.py", line 9, in <module>
+  File "machine.py", line 16, in <module>
+KeyboardInterrupt: 
+MicroPython v1.26.1 on 2025-09-11; Generic ESP32 module with ESP32
+Type "help()" for more information.
+>>> 
+>>> 
+>>> 
+>>> 
+00:30:39 respaldo ajustes.json (102 bytes) sha256 431bed2e33ce362c5388ba73fddd2149d76d7a189d736ea356fa9c4c11ad0c20
+00:30:41 respaldo alarmas.py (11570 bytes) sha256 643677b89e533d5deb25c51c2c2dfdb2cd18dc4d42f25bc96d2fbab67bf10a41
+00:30:42 respaldo boot.py (139 bytes) sha256 16f5b4bcb120e9a032242b47967e649a0cc577b41939e81ef7d4b4da181bd17f
+00:30:42 respaldo config.py (2412 bytes) sha256 dc25c7b305d3403bbb2701cb5a0f2f280b0c5115cb47761fda28ad93bce8b4cf
+00:30:46 respaldo main.py (20558 bytes) sha256 334bcd759afc432973d2f246a4289d96b219418e8ce1a630a1056eca008dfab5
+00:30:46 respaldo pantalla_oled.py (2279 bytes) sha256 47366a568ef8d4e3f0e1f748446775de4a125e51dd95b0f1df30e28567c03507
+00:30:47 respaldo procesamiento.py (2314 bytes) sha256 f9f167131381c8129db7bcad120c2b8728d4d2b0a1b99d3715186ff7aacd161c
+00:30:47 respaldo prueba_hardware.py (3181 bytes) sha256 41befc613a4a40b685e45385eb6f233fc9117a4556fbc93c0439bed9ce770f8c
+00:30:49 respaldo red.py (9360 bytes) sha256 58bd5ec207c88d1b480d7705b3827333b4aeb89b115a91029f39f9376a2108de
+00:30:49 respaldo secretos.py (208 bytes) sha256 d918a96360037a217ab9f6b3b87877b4b347e3a01fb19ab5dae13bf6b98fd08e
+00:30:50 respaldo sensor.py (2982 bytes) sha256 b1df9d24d7030d33939fdbb0ed1ce321eec282cbaf89a981316e1995eb425e36
+00:30:51 respaldo simulador.py (3048 bytes) sha256 d059259de24c37d3dcc2d1615ab4907e474b32a47db7406cc3babd8732a4ed79
+00:30:51 respaldo ssd1306.py (3366 bytes) sha256 0b58865eb474f45af67284f12ff7f516dd00d9553ebffb8e4beebeb60c596452
+00:30:55 SHA-256 red.py local 466e00ad61e0ab00877abb5635673743d38d862d0099069f36746a5795be827f / placa 466e00ad61e0ab00877abb5635673743d38d862d0099069f36746a5795be827f
+00:30:55 SUBIDO red.py (9543 bytes) y verificado
+00:31:02 SHA-256 main.py local c52d748b42871156805c45ac426b13c0994c8c00e13be192c829d0a07f6aa0b9 / placa c52d748b42871156805c45ac426b13c0994c8c00e13be192c829d0a07f6aa0b9
+00:31:02 SUBIDO main.py (21394 bytes) y verificado
+00:31:02 ----- soft reset (Ctrl-D) -----
+00:31:02 
+00:31:02 MPY: soft reboot
+00:31:03 [aviso] Detector de brownout desactivado (parche de alimentacion)
+00:31:04 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+00:31:04 [aviso] I2C trabado, reinicio suave (OLED: [Errno 116] ETIMEDOUT)
+00:31:05 MPY: soft reboot
+00:31:05 [aviso] Detector de brownout desactivado (parche de alimentacion)
+00:31:06 [   0.33] Dispositivos I2C: ['0x3c', '0x68']
+00:31:06 [   0.73] Fuente: SENSOR MPU-6050 (WHO_AM_I = 0x70)
+00:31:06 [   0.73] Aviso: WHO_AM_I distinto de 0x68 (común en clones); se continúa
+00:31:06 [   0.75] === Sismógrafo con alerta — esp32-01 ===
+00:31:07 [   0.77] Ajustes cargados: umbrales 0.030/0.080/0.150 g, duración 2.0 s, noche=False, armado=True
+00:31:07 [   0.87] Calibrando reposo (100 muestras)... no mover el sensor
+00:31:08 [   2.02] Offset: ax=-0.7758 ay=-0.1891 az=0.5744 g
+00:31:10 [   4.70] Conectando a Wi-Fi 'Truvada'...
+00:31:12 [   6.31] Wi-Fi OK, IP 192.168.1.184
+00:31:13 [   6.83] Hora NTP OK: 2026-12-01T05:31:13Z
+00:31:22 [  15.80] MQTT conectado a broker.hivemq.com:1883
+00:31:22 Teclas: c confirmar | n modo noche | x armar/desarmar | k calibrar | e historial | w cortar red | j ver JSON | simulador: r g p l m f d
+00:31:22 [  16.32] Listo. Muestreo a 50 Hz, ventanas de 1 s, bloques de 0.2 s
+00:31:25 [  18.77] Descartado: pico 0.055 g, solo 1.6 s sobre el umbral
+00:31:27 [  21.23] Evento validado: LEVE (pico 0.056 g, 2.0 s sostenidos)
+00:31:27 [  21.74] >>> ALARMA LEVE <<<
+00:31:29 [  23.17] Fin del evento #1: LEVE, pico 0.056 g, duración 2.0 s
+00:31:32 [  25.83] Evento validado: LEVE (pico 0.058 g, 2.0 s sostenidos)
+00:31:32 [  26.45] Sin alarma sonora: ya hay una alarma de nivel igual o mayor
+00:31:33 [  27.37] Fin del evento #2: LEVE, pico 0.058 g, duración 2.0 s
+00:31:38 [  32.18] Aviso: 199 muestras atrasadas (red lenta o bloqueo)
+00:31:41 [  35.06] Comando 'set_duracion' (dashboard): OK — duración mínima 3.0 s
+00:31:43 [  37.00] Descartado: pico 0.059 g, solo 0.2 s sobre el umbral
+00:31:44 [  38.43] Descartado: pico 0.077 g, solo 0.6 s sobre el umbral
+00:31:45 [  39.35] Descartado: pico 0.041 g, solo 0.2 s sobre el umbral
+00:31:47 [  41.65] Comando 'set_duracion' (dashboard): OK — duración mínima 2.0 s
+00:31:50 [  44.17] Descartado: pico 0.088 g, solo 0.4 s sobre el umbral
+00:31:53 [  47.45] Descartado: pico 0.033 g, solo 0.4 s sobre el umbral
+00:31:54 [  48.37] Descartado: pico 0.069 g, solo 0.6 s sobre el umbral
+00:31:54 [  48.47] Calibrando reposo (100 muestras)... no mover el sensor
+00:31:55 [  49.62] Offset: ax=-0.7742 ay=-0.1778 az=0.5805 g
+00:31:55 [  49.62] Comando 'calibrar' (dashboard): OK — calibración realizada
+00:31:58 [  52.66] Aviso: 218 muestras atrasadas (red lenta o bloqueo)
+00:32:00 [  54.00] Descartado: pico 0.084 g, solo 0.6 s sobre el umbral
+00:32:01 [  55.22] Descartado: pico 0.043 g, solo 0.2 s sobre el umbral
+00:32:02 [  56.15] Descartado: pico 0.059 g, solo 0.2 s sobre el umbral
+00:32:05 [  59.01] Descartado: pico 0.133 g, solo 0.8 s sobre el umbral
+00:32:06 [  60.65] Descartado: pico 0.156 g, solo 0.6 s sobre el umbral
+00:32:08 [  62.49] Aviso: 129 muestras atrasadas (red lenta o bloqueo)
+00:32:09 [  63.62] Descartado: pico 0.202 g, solo 1.2 s sobre el umbral
+00:32:10 [  64.65] Descartado: pico 0.125 g, solo 0.2 s sobre el umbral
+00:32:13 [  67.31] Evento validado: MODERADO (pico 0.132 g, 2.0 s sostenidos)
+00:32:14 [  67.82] >>> ALARMA MODERADO <<<
+00:32:15 [  69.15] Fin del evento #3: MODERADO, pico 0.132 g, duración 2.0 s
+00:32:19 [  73.04] Descartado: pico 0.036 g, solo 0.2 s sobre el umbral
+00:32:23 [  77.34] Aviso: 246 muestras atrasadas (red lenta o bloqueo)
+00:32:24 [  78.16] Alarma MODERADO CONFIRMADA (boton)
+00:32:24 [  78.68] Alarma cerrada; enfriamiento de 30 s
+00:32:27 [  81.13] Evento validado: FUERTE (pico 0.214 g, 2.0 s sostenidos)
+00:32:27 [  81.64] >>> ALARMA FUERTE <<<
+00:32:29 [  83.69] Alarma FUERTE CONFIRMADA (boton)
+00:32:36 [  89.93] MQTT desconectado ([Errno 116] ETIMEDOUT)
+00:32:36 [  89.94] Fin del evento #4: FUERTE, pico 1.578 g, duración 5.4 s
+00:32:36 [  89.94] Alarma cerrada; enfriamiento de 30 s
+00:32:37 [  91.58] MQTT conectado a broker.hivemq.com:1883
+00:32:38 [  92.60] Enviados 2 eventos pendientes
+00:32:40 [  94.45] Descartado: pico 0.061 g, solo 0.6 s sobre el umbral
+00:32:43 [  97.31] Aviso: 517 muestras atrasadas (red lenta o bloqueo)
+00:32:44 [  98.03] Evento validado: MODERADO (pico 0.145 g, 2.0 s sostenidos)
+00:32:44 [  98.54] Sin alarma sonora: enfriamiento: registro sin alarma
+00:32:46 [  99.98] Fin del evento #5: MODERADO, pico 0.145 g, duración 2.2 s
+00:32:49 [ 103.56] Descartado: pico 0.037 g, solo 0.4 s sobre el umbral
+00:32:53 [ 107.05] Evento validado: FUERTE (pico 0.172 g, 2.0 s sostenidos)
+00:32:53 [ 107.55] Sin alarma sonora: enfriamiento: registro sin alarma
+00:32:55 [ 109.04] Fin del evento #6: FUERTE, pico 0.172 g, duración 2.0 s
+00:32:58 [ 112.57] Descartado: pico 0.086 g, solo 1.6 s sobre el umbral
+00:33:01 [ 115.23] Evento validado: FUERTE (pico 0.328 g, 2.0 s sostenidos)
+00:33:02 [ 115.75] Sin alarma sonora: enfriamiento: registro sin alarma
+00:33:04 [ 118.11] Fin del evento #7: FUERTE, pico 0.328 g, duración 3.0 s
+00:33:07 [ 120.87] Descartado: pico 0.066 g, solo 1.4 s sobre el umbral
+00:33:09 [ 123.12] Descartado: pico 0.055 g, solo 1.4 s sobre el umbral
+00:33:14 [ 128.55] Aviso: 457 muestras atrasadas (red lenta o bloqueo)
+00:33:24 [ 138.52] Aviso: 20 muestras atrasadas (red lenta o bloqueo)
+00:33:34 [ 148.62] Aviso: 18 muestras atrasadas (red lenta o bloqueo)
+00:33:44 [ 158.45] Aviso: 22 muestras atrasadas (red lenta o bloqueo)
+00:33:54 [ 168.48] Aviso: 13 muestras atrasadas (red lenta o bloqueo)
+00:34:04 [ 178.72] Aviso: 11 muestras atrasadas (red lenta o bloqueo)
+00:34:15 [ 188.96] Aviso: 12 muestras atrasadas (red lenta o bloqueo)
+00:34:25 [ 199.10] Aviso: 24 muestras atrasadas (red lenta o bloqueo)
+00:34:35 [ 208.93] Aviso: 29 muestras atrasadas (red lenta o bloqueo)
+00:34:45 [ 218.97] Aviso: 20 muestras atrasadas (red lenta o bloqueo)
+00:34:55 [ 228.92] Aviso: 21 muestras atrasadas (red lenta o bloqueo)
+00:34:58 [ 231.98] Descartado: pico 0.035 g, solo 0.2 s sobre el umbral
+00:35:05 [ 239.14] Aviso: 36 muestras atrasadas (red lenta o bloqueo)
+00:35:15 [ 249.29] Aviso: 24 muestras atrasadas (red lenta o bloqueo)
+00:35:25 [ 259.44] Aviso: 20 muestras atrasadas (red lenta o bloqueo)
+00:35:35 [ 269.46] Aviso: 27 muestras atrasadas (red lenta o bloqueo)
+00:35:45 [ 279.39] Aviso: 28 muestras atrasadas (red lenta o bloqueo)
+00:35:55 [ 289.12] Descartado: pico 0.050 g, solo 1.0 s sobre el umbral
+00:35:55 [ 289.63] Aviso: 36 muestras atrasadas (red lenta o bloqueo)
+00:35:58 [ 291.88] Descartado: pico 0.114 g, solo 1.4 s sobre el umbral
+00:36:01 [ 294.76] Descartado: pico 0.033 g, solo 0.2 s sobre el umbral
+00:36:02 [ 296.59] Descartado: pico 0.031 g, solo 0.4 s sobre el umbral
+00:36:05 [ 299.47] Aviso: 92 muestras atrasadas (red lenta o bloqueo)
+00:36:08 [ 302.33] Descartado: pico 0.032 g, solo 0.6 s sobre el umbral
+00:36:11 [ 304.99] Descartado: pico 0.033 g, solo 0.8 s sobre el umbral
+00:36:12 [ 306.42] Descartado: pico 0.031 g, solo 0.2 s sobre el umbral
+00:36:14 [ 308.06] Descartado: pico 0.035 g, solo 0.8 s sobre el umbral
+00:36:15 [ 309.70] Aviso: 81 muestras atrasadas (red lenta o bloqueo)
+00:36:16 [ 310.42] Descartado: pico 0.031 g, solo 0.4 s sobre el umbral
+00:36:19 [ 313.18] Evento validado: MODERADO (pico 0.115 g, 2.0 s sostenidos)
+00:36:19 [ 313.70] >>> ALARMA MODERADO <<<
+00:36:21 [ 315.33] Fin del evento #8: MODERADO, pico 0.115 g, duración 2.0 s
+00:36:23 [ 316.87] Alarma MODERADO CONFIRMADA (boton)
+00:36:23 [ 317.48] Alarma cerrada; enfriamiento de 30 s
+00:36:25 [ 319.43] Evento validado: FUERTE (pico 0.322 g, 2.0 s sostenidos)
+00:36:26 [ 319.95] >>> ALARMA FUERTE <<<
+00:36:28 [ 322.61] Alarma FUERTE CONFIRMADA (boton)
+00:36:30 [ 324.65] Fin del evento #9: FUERTE, pico 0.322 g, duración 4.2 s
+00:36:31 [ 325.17] Alarma cerrada; enfriamiento de 30 s
+00:36:33 [ 327.73] Descartado: pico 0.168 g, solo 1.2 s sobre el umbral
+00:36:35 [ 329.36] Descartado: pico 0.052 g, solo 0.6 s sobre el umbral
+00:36:41 [ 335.62] Aviso: 501 muestras atrasadas (red lenta o bloqueo)
+00:36:42 [ 336.44] Descartado: pico 0.032 g, solo 0.4 s sobre el umbral
+00:36:49 [ 342.89] Descartado: pico 0.030 g, solo 0.4 s sobre el umbral
+00:36:51 [ 345.55] Aviso: 55 muestras atrasadas (red lenta o bloqueo)
+00:37:00 [ 354.66] Descartado: pico 0.059 g, solo 0.8 s sobre el umbral
+00:37:01 [ 355.69] Aviso: 27 muestras atrasadas (red lenta o bloqueo)
+00:37:06 [ 359.78] Descartado: pico 0.036 g, solo 1.0 s sobre el umbral
+00:37:07 [ 361.62] Descartado: pico 0.077 g, solo 0.6 s sobre el umbral
+00:37:09 [ 363.26] Descartado: pico 0.090 g, solo 1.0 s sobre el umbral

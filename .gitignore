@@ -1,0 +1,6 @@
+esp32/secretos.py
+servidor/.env
+servidor/mosquitto/passwd
+__pycache__/
+.env
+*.respaldo_*

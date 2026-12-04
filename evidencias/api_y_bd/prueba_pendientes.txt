@@ -1,0 +1,29 @@
+[bd] Base de datos 'sismografo_prueba' creada
+[bd] Tablas y vistas creadas (01_esquema.sql). Usuario inicial: admin / contra123
+arranque A registrado: 2026-12-01 04:40:42+00:00
+
+1) Antes del reinicio (evento X abierto y pendiente):
+    {'id': 1, 'ini': '23:41:40', 'fin': None, 'dur': None, 'severidad': 'leve', 'con_alarma': True, 'confirmado': False, 'confirmado_por': None}
+    pendientes en v_alarmas_pendientes: [1]
+[bd] El ESP32 se reinició (arranque 2026-12-01T04:42:42+00:00); eventos abiertos cerrados: 1
+arranque B registrado: 2026-12-01 04:42:42+00:00
+
+2) Tras detectar el reinicio (X cerrado, sigue pendiente):
+    {'id': 1, 'ini': '23:41:40', 'fin': '23:50:43', 'dur': Decimal('543.3'), 'severidad': 'leve', 'con_alarma': True, 'confirmado': False, 'confirmado_por': None}
+    pendientes en v_alarmas_pendientes: [1]
+
+3) Antes de confirmar (leve y fuerte del arranque B pendientes):
+    {'id': 1, 'ini': '23:41:40', 'fin': '23:50:43', 'dur': Decimal('543.3'), 'severidad': 'leve', 'con_alarma': True, 'confirmado': False, 'confirmado_por': None}
+    {'id': 2, 'ini': '23:43:10', 'fin': '23:43:15', 'dur': Decimal('3.4'), 'severidad': 'leve', 'con_alarma': True, 'confirmado': False, 'confirmado_por': None}
+    {'id': 3, 'ini': '23:43:20', 'fin': '23:43:25', 'dur': Decimal('3.0'), 'severidad': 'leve', 'con_alarma': False, 'confirmado': False, 'confirmado_por': None}
+    {'id': 4, 'ini': '23:43:30', 'fin': '23:43:48', 'dur': Decimal('16.4'), 'severidad': 'fuerte', 'con_alarma': True, 'confirmado': False, 'confirmado_por': None}
+    pendientes en v_alarmas_pendientes: [1, 2, 4]
+
+4) Tras confirmar desde el dashboard:
+    {'id': 1, 'ini': '23:41:40', 'fin': '23:50:43', 'dur': Decimal('543.3'), 'severidad': 'leve', 'con_alarma': True, 'confirmado': False, 'confirmado_por': None}
+    {'id': 2, 'ini': '23:43:10', 'fin': '23:43:15', 'dur': Decimal('3.4'), 'severidad': 'leve', 'con_alarma': True, 'confirmado': True, 'confirmado_por': 'dashboard'}
+    {'id': 3, 'ini': '23:43:20', 'fin': '23:43:25', 'dur': Decimal('3.0'), 'severidad': 'leve', 'con_alarma': False, 'confirmado': False, 'confirmado_por': None}
+    {'id': 4, 'ini': '23:43:30', 'fin': '23:43:48', 'dur': Decimal('16.4'), 'severidad': 'fuerte', 'con_alarma': True, 'confirmado': True, 'confirmado_por': 'dashboard'}
+    pendientes en v_alarmas_pendientes: [1]
+
+RESULTADO: PASA

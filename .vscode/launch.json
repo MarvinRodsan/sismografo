@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Servidor del sismógrafo (dashboard)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/servidor/app.py",
+      "cwd": "${workspaceFolder}/servidor",
+      "envFile": "${workspaceFolder}/servidor/.env",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Crear usuario administrador",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/servidor/app.py",
+      "cwd": "${workspaceFolder}/servidor",
+      "envFile": "${workspaceFolder}/servidor/.env",
+      "args": ["crear-usuario", "admin", "${input:clave}", "administrador"],
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    { "id": "clave", "type": "promptString", "description": "Contraseña para el usuario admin", "password": true }
+  ]
+}

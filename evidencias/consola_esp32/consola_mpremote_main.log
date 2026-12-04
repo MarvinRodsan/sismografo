@@ -1,0 +1,6 @@
+[   0.33] Dispositivos I2C: ['0x3c', '0x68']
+[   0.65] Fuente: SENSOR MPU-6050 (WHO_AM_I = 0x70)
+[   0.65] Aviso: WHO_AM_I distinto de 0x68 (común en clones); se continúa
+[   0.67] === Sismógrafo con alerta — esp32-01 ===
+[   0.78] Calibrando reposo (100 muestras)... no mover el sensor
+[   1.93] Offset: ax=-0.6740 ay=0.5897 az=0.4278 g

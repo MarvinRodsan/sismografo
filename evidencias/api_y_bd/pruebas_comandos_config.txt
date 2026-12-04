@@ -1,0 +1,22 @@
+00:04:03 POST {"cmd":"set_umbrales","leve":0.04,"moderado":0.09,"fuerte":0.16} -> {"enviado":{"cmd":"set_umbrales","fuerte":0.16,"leve":0.04,"moderado":0.09},"ok":true}
+   respuesta ESP32 00:04:05 {'cmd': 'set_umbrales', 'origen': 'dashboard', 'ok': True, 'detalle': 'umbrales 0.040/0.090/0.160 g'}
+   estado 00:04:05 {'umbral_leve_g': 0.04, 'umbral_moderado_g': 0.09, 'umbral_fuerte_g': 0.16, 'duracion_min_s': 2.0, 'modo_noche': False, 'armado': True}
+00:04:08 POST {"cmd":"set_duracion","valor":3} -> {"enviado":{"cmd":"set_duracion","valor":3},"ok":true}
+   respuesta ESP32 00:04:05 {'cmd': 'set_umbrales', 'origen': 'dashboard', 'ok': True, 'detalle': 'umbrales 0.040/0.090/0.160 g'}
+   estado 00:04:12 {'umbral_leve_g': 0.04, 'umbral_moderado_g': 0.09, 'umbral_fuerte_g': 0.16, 'duracion_min_s': 3.0, 'modo_noche': False, 'armado': True}
+ umbral_leve | umbral_moderado | umbral_fuerte | duracion_min_s | actualizado 
+-------------+-----------------+---------------+----------------+-------------
+        0.04 |            0.09 |          0.16 |              3 | 00:04:09
+(1 fila)
+
+-- se restauran los valores del diseño
+00:04:13 POST {"cmd":"set_umbrales","leve":0.03,"moderado":0.08,"fuerte":0.15} -> {"enviado":{"cmd":"set_umbrales","fuerte":0.15,"leve":0.03,"moderado":0.08},"ok":true}
+   respuesta ESP32 00:04:14 {'cmd': 'set_umbrales', 'origen': 'dashboard', 'ok': True, 'detalle': 'umbrales 0.030/0.080/0.150 g'}
+00:04:18 POST {"cmd":"set_duracion","valor":2} -> {"enviado":{"cmd":"set_duracion","valor":2},"ok":true}
+   respuesta ESP32 00:04:14 {'cmd': 'set_umbrales', 'origen': 'dashboard', 'ok': True, 'detalle': 'umbrales 0.030/0.080/0.150 g'}
+   estado 00:04:22 {'umbral_leve_g': 0.03, 'umbral_moderado_g': 0.08, 'umbral_fuerte_g': 0.15, 'duracion_min_s': 2.0, 'modo_noche': False, 'armado': True}
+ umbral_leve | umbral_moderado | umbral_fuerte | duracion_min_s | actualizado 
+-------------+-----------------+---------------+----------------+-------------
+        0.03 |            0.08 |          0.15 |              2 | 00:04:19
+(1 fila)
+

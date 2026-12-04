@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.7
+Date: Tue, 01 Dec 2026 04:42:27 GMT
+Content-Disposition: attachment; filename=estadisticas.csv
+Content-Type: text/csv; charset=utf-8
+Content-Length: 170
+Vary: Cookie
+Connection: close
+

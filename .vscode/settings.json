@@ -1,0 +1,17 @@
+{
+  "python.analysis.extraPaths": ["./esp32"],
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportMissingImports": "none",
+    "reportMissingModuleSource": "none"
+  },
+  "files.associations": { "*.env.example": "dotenv" },
+  "files.exclude": { "**/__pycache__": true },
+  "micropico.syncFolder": "esp32",
+  "micropico.openOnStart": false,
+  "editor.rulers": [100],
+  "[python]": {
+    "editor.tabSize": 4
+  },
+  "git.ignoreLimitWarning": true,
+  "python.terminal.useEnvFile": true
+}

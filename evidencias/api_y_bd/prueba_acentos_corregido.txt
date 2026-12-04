@@ -1,0 +1,36 @@
+00:31:40 POST {"cmd":"set_duracion","valor":3} -> {"enviado":{"cmd":"set_duracion","valor":3},"ok":true}
+00:31:47 POST {"cmd":"set_duracion","valor":2} -> {"enviado":{"cmd":"set_duracion","valor":2},"ok":true}
+00:31:53 POST {"cmd":"calibrar"} -> {"enviado":{"cmd":"calibrar"},"ok":true}
+00:31:41 comandos {'cmd': 'set_duracion'}
+00:31:41 eventos {'tipo': 'comando', 'cmd': 'set_duracion', 'ok': True, 'detalle': 'duración mínima 3.0 s'}
+00:31:42 estado {'online': True, 'reconexiones': 0, 'duracion_min_s': 3.0}
+00:31:47 comandos {'cmd': 'set_duracion'}
+00:31:48 eventos {'tipo': 'comando', 'cmd': 'set_duracion', 'ok': True, 'detalle': 'duración mínima 2.0 s'}
+00:31:48 estado {'online': True, 'reconexiones': 0, 'duracion_min_s': 2.0}
+00:31:54 comandos {'cmd': 'calibrar'}
+00:31:56 eventos {'tipo': 'comando', 'cmd': 'calibrar', 'ok': True, 'detalle': 'calibración realizada'}
+00:31:58 estado {'online': True, 'reconexiones': 0, 'duracion_min_s': 2.0}
+--- consola del ESP32:
+23:21:02 [   0.78] Calibrando reposo (100 muestras)... no mover el sensor
+23:21:04 [   1.93] Offset: ax=-0.8117 ay=0.0575 az=0.5546 g
+23:30:24 NO SE PUDO DETENER main.py; espero a que se desconecte y reconecte el USB
+23:32:18 ----- USB desconectado -----
+23:32:53 [   0.79] Calibrando reposo (100 muestras)... no mover el sensor
+23:32:54 [   1.93] Offset: ax=-0.7967 ay=0.0073 az=0.5804 g
+23:36:04 NO SE PUDO DETENER main.py; espero a que se desconecte y reconecte el USB
+23:36:59 ----- USB desconectado -----
+23:37:44 [   0.79] Calibrando reposo (100 muestras)... no mover el sensor
+23:37:45 [   1.94] Offset: ax=-0.7977 ay=0.0094 az=0.5785 g
+23:41:05 [   0.79] Calibrando reposo (100 muestras)... no mover el sensor
+23:41:07 [   1.94] Offset: ax=-0.8011 ay=0.0038 az=0.5735 g
+23:41:51 NO SE PUDO DETENER main.py; espero a que se desconecte y reconecte el USB
+23:44:02 ----- USB desconectado -----
+23:44:19 [   0.80] Calibrando reposo (100 muestras)... no mover el sensor
+23:44:21 [   1.95] Offset: ax=-0.7978 ay=-0.0788 az=0.5724 g
+00:31:41 [  35.06] Comando 'set_duracion' (dashboard): OK â€” duraciÃ³n mÃ­nima 3.0 s
+00:31:47 [  41.65] Comando 'set_duracion' (dashboard): OK â€” duraciÃ³n mÃ­nima 2.0 s
+00:31:54 [  48.47] Calibrando reposo (100 muestras)... no mover el sensor
+00:31:55 [  49.62] Offset: ax=-0.7742 ay=-0.1778 az=0.5805 g
+00:31:55 [  49.62] Comando 'calibrar' (dashboard): OK â€” calibraciÃ³n realizada
+--- servidor: notificaciones del dashboard
+   00:31:56 comando calibrar calibración realizada

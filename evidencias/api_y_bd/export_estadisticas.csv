@@ -1,0 +1,2 @@
+dispositivo_id,rms_promedio_g,intensidad_maxima_g,duracion_promedio_s,total_eventos,severidad_frecuente,dia_mas_actividad
+esp32-01,0.0099,1.121,3.97,20,leve,2026-11-30

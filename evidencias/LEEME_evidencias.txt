@@ -1,0 +1,13 @@
+Evidencias de las pruebas del sismógrafo (30-nov / 1-dic de 2026, 22:00 a 00:37)
+Copiadas el 2026-12-01 desde la carpeta temporal de la sesión de pruebas.
+
+consola_esp32\   Consola serie del ESP32. La más completa es consola_continua.log
+                 (incluye los SHA-256 de lo subido a las 00:30-00:31).
+mqtt\            mqtt.jsonl: todos los mensajes de sismografo/equipodsviii/esp32-01/#
+                 con hora de la PC, QoS, retain y contenido (3882 mensajes).
+api_y_bd\        Pruebas de login/roles (A1-A4), BD y CSV (A5-A9), comandos del dashboard,
+                 retained, alarmas pendientes, arreglo de tildes y los CSV exportados.
+capturas\        Dashboard en línea (online_*) y durante el Last Will (offline_*).
+consultas_sql\   Corte final de la base 'sismografo' (solo lectura) del 2026-12-01.
+scripts\         Scripts usados para leer la consola, suscribirse a MQTT, subir
+                 archivos y probar. La clave de PostgreSQL está reemplazada por <CLAVE_OCULTA>.

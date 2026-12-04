@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+{% block titulo %}Panel de monitoreo · SismoMonitor{% endblock %}
+{% block clase_body %}pagina-panel{% endblock %}
+{% block contenido %}
+<!-- Iconos (trazo simple, se reutilizan con <use>) -->
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-historial" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/></symbol>
+  <symbol id="i-barras" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V6"/><path d="M17 16v-8"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-velocimetro" viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l3.5-4"/><circle cx="12" cy="13" r="1"/></symbol>
+  <symbol id="i-destello" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.2 3.2M15.2 15.2l3.2 3.2M5.6 18.4l3.2-3.2M15.2 8.8l3.2-3.2"/></symbol>
+  <symbol id="i-tendencia" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M7 15l3.5-4 3 2.5L17 9"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12 12 0 0 1 17 0"/><path d="M6.5 12.5a7.5 7.5 0 0 1 11 0"/><path d="M9.5 15.5a3.2 3.2 0 0 1 5 0"/><circle cx="12" cy="18.5" r="0.9"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+</svg>
+
+<div class="app tablero" data-rol="{{ rol }}">
+
+  <!-- ===================== Barra lateral ===================== -->
+  <aside class="lateral" aria-label="Navegación">
+    <div class="marca">
+      <img class="marca-logo" src="{{ url_for('static', filename='img/logo_sismo_blanco.png') }}" alt="SISMO · Monitoreo IoT" width="900" height="227">
+    </div>
+
+    <nav class="menu">
+      <a href="#panel" class="menu-item" data-seccion="panel" aria-current="true"><svg><use href="#i-panel"/></svg><span>Panel principal</span></a>
+      <a href="#monitoreo" class="menu-item" data-seccion="monitoreo"><svg><use href="#i-pulso"/></svg><span>Monitoreo</span></a>
+      <a href="#historial" class="menu-item" data-seccion="historial"><svg><use href="#i-historial"/></svg><span>Historial de eventos</span></a>
+      <a href="#estadisticas" class="menu-item" data-seccion="estadisticas"><svg><use href="#i-barras"/></svg><span>Estadísticas</span></a>
+      <a href="#configuracion" class="menu-item" data-seccion="configuracion"><svg><use href="#i-ajustes"/></svg><span>Configuración</span></a>
+    </nav>
+
+    <div class="lateral-pie">
+      <div class="sensor-caja" id="sb-caja" data-estado="desconocido">
+        <p class="sensor-estado"><span class="punto"></span><span id="sb-estado">Conectando…</span></p>
+        <p class="sensor-id">ESP32-01</p>
+        <p class="sensor-senal"><svg><use href="#i-wifi"/></svg><span id="sb-senal">Señal –</span><strong id="sb-rssi"></strong></p>
+      </div>
+      <div class="perfil">
+        <span class="avatar" aria-hidden="true">{{ usuario[:2]|upper }}</span>
+        <span class="perfil-texto"><strong>{{ usuario }}</strong><small>{{ 'Administrador' if rol == 'administrador' else 'Operador' }}</small></span>
+        <a class="perfil-salir" href="/logout" title="Cerrar sesión">Salir</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== Contenido ===================== -->
+  <main class="contenido">
+
+    <header class="cabecera" id="panel">
+      <div class="cabecera-titulo">
+        <p class="sobretitulo">Resumen del sistema</p>
+        <h1>Panel de monitoreo sísmico</h1>
+        <p class="cabecera-sub">Datos en vivo del sismógrafo · <span id="h-fecha">–</span></p>
+      </div>
+      <div class="cabecera-acciones">
+        <div class="chip-equipo">
+          <span class="chip-icono"><svg><use href="#i-chip"/></svg></span>
+          <span class="chip-texto"><small>Dispositivo</small><strong>ESP32-01</strong></span>
+          <span id="conexion" class="conexion" data-estado="desconocido">Conectando…</span>
+        </div>
+        <button type="button" class="boton-sonido" id="btn-sonido" aria-pressed="false" title="Alarma sonora del dashboard">
+          <svg class="ico-on"><use href="#i-sonido"/></svg><svg class="ico-off"><use href="#i-mudo"/></svg>
+          <span id="sonido-texto">Activar sonido</span>
+        </button>
+        <a href="#monitoreo" class="boton-icono" id="btn-campana" title="Actividad reciente" aria-label="Actividad reciente">
+          <svg><use href="#i-campana"/></svg><span class="campana-punto" id="campana-punto" hidden></span>
+        </a>
+        <span class="avatar avatar-claro" title="{{ usuario }} ({{ rol }})">{{ usuario[:2]|upper }}</span>
+      </div>
+    </header>
+
+    <!-- ---------- Indicadores ---------- -->
+    <section class="kpis" aria-label="Indicadores">
+      <article class="kpi">
+        <div class="kpi-cabeza"><h2>Intensidad actual</h2><span class="kpi-icono icono-verde"><svg><use href="#i-pulso"/></svg></span></div>
+        <p class="kpi-valor"><span id="l-pico">–</span><small>g</small></p>
+        <p class="kpi-sub"><span class="punto" id="k-nivel-punto" data-nivel="reposo"></span><span id="l-nivel">–</span><span id="k-ultima"></span></p>
+      </article>
+      <article class="kpi">
+        <div class="kpi-cabeza"><h2>Promedio de vibración</h2><span class="kpi-icono icono-verde"><svg><use href="#i-velocimetro"/></svg></span></div>
+        <p class="kpi-valor"><span id="l-rms">–</span><small>g RMS</small></p>
+        <p class="kpi-sub" id="k-rms-sub">Ventana de 1 s</p>
+      </article>
+      <article class="kpi">
+        <div class="kpi-cabeza"><h2>Eventos detectados</h2><span class="kpi-icono icono-ambar"><svg><use href="#i-destello"/></svg></span></div>
+        <p class="kpi-valor"><span id="l-hoy">–</span><small>hoy</small></p>
+        <p class="kpi-sub" id="k-eventos-sub">–</p>
+      </article>
+      <article class="kpi">
+        <div class="kpi-cabeza"><h2>Intensidad máxima</h2><span class="kpi-icono icono-rojo"><svg><use href="#i-tendencia"/></svg></span></div>
+        <p class="kpi-valor"><span id="k-max">–</span><small>g</small></p>
+        <p class="kpi-sub"><span class="etiqueta" id="k-max-nivel" hidden></span><span id="k-max-sub">pico registrado</span></p>
+      </article>
+    </section>
+
+    <!-- ---------- Sismograma + panel de alarma ---------- -->
+    <section class="fila-principal">
+      <article class="tarjeta tarjeta-sismograma" aria-labelledby="t-sismograma">
+        <div class="tarjeta-cabeza">
+          <div>
+            <h2 id="t-sismograma">Sismograma en vivo</h2>
+            <p class="tarjeta-sub">Últimos 60 segundos · amplitud real de la vibración en g</p>
+          </div>
+          <span class="pastilla"><span class="punto"></span>10 muestras/s</span>
+        </div>
+        <div class="sismograma-caja">
+          <canvas id="sismograma" role="img" aria-label="Traza de vibración de los últimos 60 segundos"></canvas>
+          <p id="sismograma-vacio" class="sismograma-vacio" hidden>Sin lecturas en el último minuto. Revisa que el ESP32 esté encendido y conectado al broker.</p>
+        </div>
+        <ul class="leyenda-sismo" aria-label="Leyenda">
+          <li title="La amplitud de cada pico es la magnitud medida por el sensor; la oscilación arriba y abajo del cero es su representación gráfica."><span class="ley-linea ley-traza"></span>Señal (amplitud en g)</li>
+          <li><span class="ley-marca ley-inicio"></span>Inicio del evento</li>
+          <li><span class="ley-marca ley-pico"></span>Pico máximo</li>
+          <li><span class="ley-linea ley-leve"></span>Leve <b id="ley-leve">–</b></li>
+          <li><span class="ley-linea ley-moderado"></span>Moderado <b id="ley-mod">–</b></li>
+          <li><span class="ley-linea ley-fuerte"></span>Fuerte <b id="ley-fuerte">–</b></li>
+          <li class="ley-actual">Lectura actual <b id="ley-actual">–</b></li>
+        </ul>
+      </article>
+
+      <aside class="tarjeta tarjeta-alarma" aria-label="Alarma y dispositivo">
+        <div class="alarma" id="estado" data-nivel="reposo" aria-live="polite">
+          <div class="alarma-texto">
+            <p class="sobretitulo">Estado de la alarma</p>
+            <p class="alarma-titulo"><span class="punto"></span><span id="estado-titulo">Reposo</span></p>
+            <p class="alarma-detalle" id="estado-detalle">Esperando datos del equipo.</p>
+          </div>
+          <span class="alarma-icono"><svg><use href="#i-escudo"/></svg></span>
+        </div>
+        <button id="btn-confirmar" class="boton boton-bloque" disabled>Confirmar / silenciar alarma</button>
+        <p id="estado-ultimo" class="nota-chica"></p>
+
+        <dl class="tabla-datos">
+          <div><dt>Dispositivo</dt><dd>ESP32-01</dd></div>
+          <div><dt>Última conexión</dt><dd id="e-ultima">–</dd></div>
+          <div><dt>Pico / RMS (ventana)</dt><dd id="d-picorms">–</dd></div>
+          <div><dt>Modo</dt><dd id="d-modo">–</dd></div>
+          <div><dt>Wi-Fi (RSSI)</dt><dd id="e-rssi">–</dd></div>
+          <div><dt>Pendientes / reconexiones</dt><dd><span id="e-pend">–</span> / <span id="e-recon">–</span></dd></div>
+          <div><dt>Fuente</dt><dd id="e-fuente">–</dd></div>
+          <div><dt>Sensor MPU-6050</dt><dd id="e-sensor">–</dd></div>
+        </dl>
+
+        <div class="config-remota">
+          <div class="config-remota-cabeza"><h3>Configuración remota</h3><small>Umbrales de intensidad (g)</small></div>
+          {% if rol == 'administrador' %}
+          <form id="form-umbrales" novalidate>
+            <div class="campos-3">
+              <label>Leve<input id="u-leve" type="number" step="0.005" min="0.005" max="2" inputmode="decimal"></label>
+              <label>Moderado<input id="u-mod" type="number" step="0.005" min="0.005" max="2" inputmode="decimal"></label>
+              <label>Fuerte<input id="u-fuerte" type="number" step="0.005" min="0.005" max="2" inputmode="decimal"></label>
+            </div>
+            <p id="u-error" class="error-campo" hidden></p>
+            <button type="submit" class="boton boton-bloque boton-principal">Guardar cambios</button>
+          </form>
+          {% else %}
+          <p class="nota-chica">Tu usuario es de operador: puedes confirmar alarmas, pero solo un administrador cambia los umbrales.</p>
+          {% endif %}
+        </div>
+      </aside>
+    </section>
+
+    <!-- ---------- Ubicación en el campus ---------- -->
+    <section class="fila-mapa" aria-labelledby="t-mapa">
+      <article class="tarjeta tarjeta-mapa">
+        <div class="tarjeta-cabeza">
+          <div>
+            <h2 id="t-mapa">Ubicación en el campus</h2>
+            <p class="tarjeta-sub">Campus Víctor Levi Sasso · el punto marca dónde está instalado el sensor que detecta la vibración</p>
+          </div>
+          <div class="segmentos segmentos-chico" role="group" aria-label="Tipo de mapa" id="mapa-capa">
+            <button type="button" data-valor="m" aria-pressed="true">Mapa</button>
+            <button type="button" data-valor="k">Satélite</button>
+          </div>
+        </div>
+        <div class="mapa" id="mapa">
+          <iframe id="mapa-google" title="Mapa de Google del campus con la ubicación del sensor" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="punto-sensor punto-centro" id="punto-sensor" data-nivel="reposo" aria-hidden="true"><span class="onda"></span><span class="onda"></span><span class="nucleo"></span></div>
+          <div class="mapa-zoom">
+            <button type="button" id="mapa-mas" aria-label="Acercar">+</button>
+            <button type="button" id="mapa-menos" aria-label="Alejar">−</button>
+          </div>
+        </div>
+        <div class="mapa-pie">
+          <p class="nota-chica">Requiere internet para cargar el mapa. El resto del dashboard funciona sin él.</p>
+          <a class="enlace" id="mapa-abrir" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        </div>
+      </article>
+      <aside class="tarjeta tarjeta-lugar" aria-label="Detalle del lugar">
+        <div class="lugar-cabeza">
+          <span class="kpi-icono icono-verde" id="lugar-icono"><svg><use href="#i-pin"/></svg></span>
+          <div><p class="sobretitulo">Punto de detección</p><p class="lugar-nombre" id="lugar-nombre">–</p></div>
+        </div>
+        <dl class="tabla-datos tabla-datos-una">
+          <div><dt>Estado en ese punto</dt><dd id="lugar-estado">–</dd></div>
+          <div><dt>Último evento</dt><dd id="lugar-evento">–</dd></div>
+          <div><dt>Intensidad del último evento</dt><dd id="lugar-pico">–</dd></div>
+          <div><dt>Eventos registrados en este punto</dt><dd id="lugar-total">–</dd></div>
+          <div><dt>Ubicación</dt><dd id="lugar-coords">–</dd></div>
+        </dl>
+        {% if rol == 'administrador' %}
+        <button type="button" id="btn-ajustar-punto" class="boton boton-secundario boton-bloque">Ajustar punto en el mapa</button>
+        <p id="ajuste-ayuda" class="nota-chica" hidden>Arrastra el punto hasta el lugar exacto. Queda guardado en este navegador; para dejarlo fijo en todas las PC, copia en <code>static/js/ubicacion.js</code>: <code id="ajuste-valor"></code></p>
+        {% endif %}
+      </aside>
+    </section>
+
+    <!-- ---------- Monitoreo ---------- -->
+    <section class="seccion" id="monitoreo" aria-labelledby="t-monitoreo">
+      <h2 class="seccion-titulo" id="t-monitoreo">Monitoreo</h2>
+      <div class="rejilla-2">
+        <article class="tarjeta" aria-labelledby="t-equipo">
+          <div class="tarjeta-cabeza"><h3 id="t-equipo">Detalles del equipo</h3></div>
+          <dl class="tabla-datos tabla-datos-ancha">
+            <div><dt>Estado</dt><dd id="e-online">–</dd></div>
+            <div><dt>Encendido hace</dt><dd id="e-uptime">–</dd></div>
+            <div><dt>Memoria libre</dt><dd id="e-mem">–</dd></div>
+            <div><dt>Servidor conectado al broker</dt><dd id="e-broker">–</dd></div>
+          </dl>
+        </article>
+        <article class="tarjeta" aria-labelledby="t-actividad">
+          <div class="tarjeta-cabeza"><h3 id="t-actividad">Actividad reciente</h3></div>
+          <ol id="actividad" class="actividad"></ol>
+          <p id="actividad-vacio" class="vacio">Aquí aparecen los avisos del equipo: eventos, alarmas y respuestas a tus comandos.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- Historial ---------- -->
+    <section class="seccion" id="historial" aria-labelledby="t-eventos">
+      <div class="seccion-cabeza">
+        <h2 class="seccion-titulo" id="t-eventos">Historial de eventos</h2>
+        <div class="segmentos" role="group" aria-label="Periodo del historial" id="h-rango">
+          <button type="button" data-valor="dia">24 h</button>
+          <button type="button" data-valor="semana" aria-pressed="true">7 días</button>
+          <button type="button" data-valor="mes">30 días</button>
+        </div>
+      </div>
+      <article class="tarjeta">
+        <div class="tabla-scroll">
+          <table class="tabla">
+            <thead><tr><th>Inicio</th><th>Duración</th><th>Pico</th><th>Nivel</th><th>Alarma</th><th>Escaló</th></tr></thead>
+            <tbody id="eventos"></tbody>
+          </table>
+        </div>
+        <p id="eventos-vacio" class="vacio" hidden>No hay eventos en este periodo. Cuando el sensor detecte una vibración sostenida de más de 2 segundos, aparecerá aquí.</p>
+        <div class="paginas">
+          <span id="h-cuenta" class="paginas-cuenta"></span>
+          <button type="button" id="h-ant" class="boton boton-secundario boton-chico" disabled>Anteriores</button>
+          <button type="button" id="h-sig" class="boton boton-secundario boton-chico" disabled>Siguientes</button>
+        </div>
+        <div class="tarjeta-pie">
+          <a class="enlace" href="/api/exportar.csv?tabla=eventos">Descargar eventos (CSV)</a>
+          <a class="enlace" href="/api/exportar.csv?tabla=lecturas">Descargar lecturas (CSV)</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ---------- Estadísticas ---------- -->
+    <section class="seccion" id="estadisticas" aria-labelledby="t-estadisticas">
+      <div class="seccion-cabeza">
+        <h2 class="seccion-titulo" id="t-estadisticas">Estadísticas del registro</h2>
+        <a class="enlace" href="/api/exportar.csv?tabla=por_dia">Descargar resumen por día (CSV)</a>
+      </div>
+      <article class="tarjeta">
+        <dl class="resumen">
+          <div><dt>Eventos registrados</dt><dd id="s-total">–</dd><small id="s-frecuente"></small></div>
+          <div id="s-pend-caja"><dt>Alarmas sin confirmar</dt><dd id="s-pend">–</dd></div>
+          <div><dt>Intensidad máxima</dt><dd id="s-max">–</dd></div>
+          <div><dt>Duración promedio</dt><dd id="s-dur">–</dd></div>
+          <div><dt>RMS promedio</dt><dd id="s-rms">–</dd></div>
+          <div><dt>Día con más actividad</dt><dd id="s-dia">–</dd></div>
+        </dl>
+        <div class="graficas">
+          <figure class="grafica">
+            <figcaption>Eventos por día <small>últimos 14 días</small></figcaption>
+            <canvas id="g-dias" role="img" aria-label="Eventos por día y severidad"></canvas>
+            <p class="leyenda"><span class="ley ley-leve">Leve</span><span class="ley ley-moderado">Moderado</span><span class="ley ley-fuerte">Fuerte</span></p>
+          </figure>
+          <figure class="grafica">
+            <figcaption>RMS promedio
+              <span class="segmentos segmentos-chico" role="group" aria-label="Periodo de la curva RMS" id="g-vista">
+                <button type="button" data-valor="dia">Día</button>
+                <button type="button" data-valor="semana" aria-pressed="true">Semana</button>
+                <button type="button" data-valor="mes">Mes</button>
+              </span>
+            </figcaption>
+            <canvas id="g-rms" role="img" aria-label="Curva de RMS promedio"></canvas>
+            <p class="leyenda"><span class="ley ley-rms">RMS promedio</span><span class="ley ley-pico">Pico máximo</span></p>
+          </figure>
+          <figure class="grafica grafica-top">
+            <figcaption>Las 5 vibraciones más fuertes</figcaption>
+            <ol id="top5" class="top5"></ol>
+            <p id="top5-vacio" class="vacio" hidden>Aún no hay eventos.</p>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ---------- Configuración ---------- -->
+    <section class="seccion" id="configuracion" aria-labelledby="t-ajustes">
+      <h2 class="seccion-titulo" id="t-ajustes">Configuración</h2>
+      <article class="tarjeta tarjeta-sonidos">
+        <div class="tarjeta-cabeza"><div><h3>Alarma sonora del dashboard</h3><p class="tarjeta-sub">Suena en esta PC, aparte del buzzer del equipo. Reposo: silencio · Leve: aviso suave · Moderado: pitido intermitente · Fuerte: sirena</p></div></div>
+        <div class="prueba-sonidos">
+          <button type="button" class="boton boton-secundario boton-chico" data-probar="leve">Probar leve</button>
+          <button type="button" class="boton boton-secundario boton-chico" data-probar="moderado">Probar moderado</button>
+          <button type="button" class="boton boton-secundario boton-chico" data-probar="fuerte">Probar fuerte</button>
+          <label class="volumen">Volumen<input type="range" id="sonido-volumen" min="0" max="100" value="70"></label>
+        </div>
+      </article>
+      <article class="tarjeta">
+        {% if rol == 'administrador' %}
+        <div class="config-rejilla">
+          <div class="interruptores">
+            <label class="interruptor">
+              <input type="checkbox" id="sw-armado">
+              <span class="interruptor-pista" aria-hidden="true"></span>
+              <span><strong>Sistema armado</strong><small>Si lo desarmas, los eventos se registran sin alarma.</small></span>
+            </label>
+            <label class="interruptor">
+              <input type="checkbox" id="sw-noche">
+              <span class="interruptor-pista" aria-hidden="true"></span>
+              <span><strong>Modo noche</strong><small>Solo el nivel fuerte hace sonar la alarma.</small></span>
+            </label>
+          </div>
+          <form id="form-duracion" class="formulario" novalidate>
+            <label>Duración mínima del evento (s)<input id="d-valor" type="number" step="0.2" min="0.4" max="10" inputmode="decimal"></label>
+            <p id="d-error" class="error-campo" hidden></p>
+            <button type="submit" class="boton boton-secundario">Guardar duración</button>
+          </form>
+          <div class="formulario">
+            <p class="nota-chica">Calibra solo con el sensor quieto. Tarda un segundo.</p>
+            <button id="btn-calibrar" class="boton boton-secundario">Calibrar sensor</button>
+          </div>
+          <div id="caja-simulador" class="formulario" hidden>
+            <label>Escenario de prueba
+              <select id="sel-escenario">
+                <option value="golpe">Golpe aislado</option>
+                <option value="pasos">Pasos</option>
+                <option value="leve">Vibración leve</option>
+                <option value="moderado">Vibración moderada</option>
+                <option value="fuerte">Vibración fuerte</option>
+                <option value="demo">Secuencia de demostración</option>
+              </select>
+            </label>
+            <button id="btn-escenario" class="boton boton-secundario">Lanzar escenario</button>
+          </div>
+        </div>
+        {% else %}
+        <p class="nota-chica">Tu usuario es de operador: puedes confirmar alarmas, pero solo un administrador cambia la configuración del equipo.</p>
+        {% endif %}
+      </article>
+    </section>
+
+  </main>
+</div>
+
+<div id="avisos" class="avisos" aria-live="polite"></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/ubicacion.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

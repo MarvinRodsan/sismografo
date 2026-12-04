@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar · SismoMonitor{% endblock %}
+{% block clase_body %}pagina-login{% endblock %}
+{% block contenido %}
+<main class="login">
+  <section class="login-papel">
+    <div class="login-marca">
+      <img class="login-logo" src="{{ url_for('static', filename='img/logo_sismo_blanco.png') }}" alt="SISMO · Monitoreo IoT" width="900" height="227">
+    </div>
+  </section>
+  <section class="login-panel">
+    <h1 class="login-titulo">Sismógrafo con alerta</h1>
+    <p class="login-sub">Monitoreo de vibraciones del equipo esp32-01. Entra con tu usuario del dashboard.</p>
+    {% if error %}<p class="login-error" role="alert">{{ error }}. Revisa los datos e inténtalo de nuevo.</p>{% endif %}
+    <form method="post" class="login-form">
+      <label for="usuario">Usuario</label>
+      <input id="usuario" name="usuario" autocomplete="username" autofocus required>
+      <label for="clave">Contraseña</label>
+      <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+      <button type="submit" class="boton boton-principal">Entrar</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

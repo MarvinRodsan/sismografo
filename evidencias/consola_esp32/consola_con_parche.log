@@ -1,0 +1,21 @@
+[aviso] Detector de brownout desactivado (parche de alimentacion)
+[   0.33] Dispositivos I2C: ['0x3c', '0x68']
+[   0.71] OLED con error ([Errno 116] ETIMEDOUT); sigo sin pantalla
+Traceback (most recent call last):
+  File "main.py", line 124, in <module>
+  File "sensor.py", line 24, in __init__
+  File "sensor.py", line 44, in _leer_reg
+OSError: [Errno 19] ENODEV
+MicroPython v1.26.1 on 2025-09-11; Generic ESP32 module with ESP32
+Type "help()" for more information.
+>>> 
+----- main.py se detuvo: Ctrl-D (soft reset) -----
+
+MPY: soft reboot
+[aviso] Detector de brownout desactivado (parche de alimentacion)
+[   0.33] Dispositivos I2C: ['0x3c', '0x68']
+[   0.65] Fuente: SENSOR MPU-6050 (WHO_AM_I = 0x70)
+[   0.65] Aviso: WHO_AM_I distinto de 0x68 (común en clones); se continúa
+[   0.67] === Sismógrafo con alerta — esp32-01 ===
+[   0.78] Calibrando reposo (100 muestras)... no mover el sensor
+[   1.93] Offset: ax=-0.8144 ay=0.0543 az=0.5505 g

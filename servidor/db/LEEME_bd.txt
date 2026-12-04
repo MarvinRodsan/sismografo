@@ -1,0 +1,54 @@
+SISMÓGRAFO CON ALERTA · BASE DE DATOS POSTGRESQL
+================================================
+
+Archivos (se corren en este orden):
+  01_esquema.sql          Crea las 5 tablas, las vistas, la configuración inicial
+                          y el usuario admin. OBLIGATORIO, va primero.
+  02_datos_prueba.sql     Datos de la simulación para probar el dashboard.
+                          OPCIONAL. Borra lecturas, eventos y estados existentes.
+  03_consultas_backend.sql  NO se corre. Son las consultas para copiar al
+                          backend en Python.
+
+Requisito: tener PostgreSQL instalado (incluye pgAdmin y psql).
+
+
+OPCIÓN 1 · Instalador automático (Windows)
+------------------------------------------
+1. Descompriman el zip en una carpeta.
+2. Doble clic en instalar_bd.bat.
+3. Escriban la clave del usuario postgres (la que pusieron al instalar PostgreSQL).
+4. Cuando pregunte por los datos de prueba, respondan s o n.
+
+
+OPCIÓN 2 · pgAdmin
+------------------
+1. Abran pgAdmin y conéctense al servidor (clave del usuario postgres).
+2. Clic derecho en "Databases" > Create > Database...
+   Nombre: sismografo  > Save.
+3. Seleccionen la base "sismografo" > menú Tools > Query Tool.
+4. Botón de carpeta (Open File) > 01_esquema.sql > botón ▶ (Execute, o F5).
+   Debe terminar sin errores.
+5. (Opcional) Abran 02_datos_prueba.sql en la misma Query Tool y ejecútenlo.
+6. Para revisar: en la Query Tool escriban, por ejemplo,
+      SELECT * FROM v_estadisticas;
+      SELECT * FROM v_top5_eventos;
+   y ejecuten.
+
+
+OPCIÓN 3 · Terminal (psql)
+--------------------------
+Desde la carpeta donde están los archivos:
+   psql -U postgres -c "CREATE DATABASE sismografo;"
+   psql -U postgres -d sismografo -f 01_esquema.sql
+   psql -U postgres -d sismografo -f 02_datos_prueba.sql
+En Windows, si "psql" no se reconoce, usen la ruta completa, por ejemplo:
+   "C:\Program Files\PostgreSQL\16\bin\psql.exe" -U postgres ...
+
+
+DESPUÉS DE INSTALAR
+-------------------
+- Usuario del dashboard: admin / clave: contra123  -> cámbienla antes de la demo.
+- Se puede volver a correr 01_esquema.sql para empezar de cero,
+  pero BORRA TODOS LOS DATOS.
+- Conexión desde el backend en Python:
+     psycopg.connect("dbname=sismografo user=postgres password=SU_CLAVE host=localhost")

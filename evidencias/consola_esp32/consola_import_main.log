@@ -1,0 +1,20 @@
+[   0.33] Bus I2C sin respuesta (intento 1); destrabando...
+[   0.66] Dispositivos I2C: ['0x3c', '0x68']
+[   1.03] OLED con error ([Errno 116] ETIMEDOUT); sigo sin pantalla
+Traceback (most recent call last):
+  File "main.py", line 115, in <module>
+  File "sensor.py", line 24, in __init__
+  File "sensor.py", line 44, in _leer_reg
+OSError: [Errno 19] ENODEV
+MicroPython v1.26.1 on 2025-09-11; Generic ESP32 module with ESP32
+Type "help()" for more information.
+>>> import main
+[   0.33] Dispositivos I2C: ['0x3c', '0x68']
+[   0.63] OLED con error ([Errno 116] ETIMEDOUT); sigo sin pantalla
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "main.py", line 115, in <module>
+  File "sensor.py", line 24, in __init__
+  File "sensor.py", line 44, in _leer_reg
+OSError: [Errno 19] ENODEV
+>>> 

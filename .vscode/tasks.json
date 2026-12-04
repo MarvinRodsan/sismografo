@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Base de datos: crear si no existe",
+      "type": "shell",
+      "command": "python -c \"import app; app.preparar_bd()\"",
+      "options": {
+        "cwd": "${workspaceFolder}/servidor"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Base de datos: cargar datos de prueba",
+      "type": "shell",
+      "command": "python app.py datos-prueba",
+      "options": {
+        "cwd": "${workspaceFolder}/servidor"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Instalar librerías del servidor",
+      "type": "shell",
+      "command": "pip install -r requirements.txt",
+      "options": {
+        "cwd": "${workspaceFolder}/servidor"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Iniciar dashboard",
+      "type": "shell",
+      "command": "python app.py",
+      "options": {
+        "cwd": "${workspaceFolder}/servidor"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

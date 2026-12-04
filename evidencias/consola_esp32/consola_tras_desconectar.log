@@ -1,0 +1,22 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4112
+load:0x40078000,len:15072
+load:0x40080400,len:4
+load:0x40080404,len:3332
+entry 0x400805ac
+[   0.33] Bus I2C sin respuesta (intento 1); destrabando...
+[   0.66] Dispositivos I2C: ['0x3c', '0x68']
+[   0.74] OLED con error ([Errno 19] ENODEV); sigo sin pantalla
+Traceback (most recent call last):
+  File "main.py", line 115, in <module>
+  File "sensor.py", line 24, in __init__
+  File "sensor.py", line 44, in _leer_reg
+OSError: [Errno 19] ENODEV
+MicroPython v1.26.1 on 2025-09-11; Generic ESP32 module with ESP32
+Type "help()" for more information.
+>>> 
